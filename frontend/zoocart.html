@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZooCart - India's #1 Pet & Zoo Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== RESET & BASE ===== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: #f5f5f5; color: #333; }
+
+  /* ===== CSS VARIABLES (colors used everywhere) ===== */
+  :root {
+    --primary: #1a9e3f;
+    --primary-dark: #147a30;
+    --accent: #ff6b35;
+    --yellow: #ffc107;
+    --white: #fff;
+    --gray: #f5f5f5;
+    --border: #e0e0e0;
+    --text: #222;
+    --muted: #777;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    background: var(--primary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .nav-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--yellow); }
+  .search-bar {
+    flex: 1;
+    display: flex;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .search-bar input {
+    flex: 1;
+    border: none;
+    padding: 10px 14px;
+    font-size: 15px;
+    outline: none;
+    font-family: 'Nunito', sans-serif;
+  }
+  .search-bar button {
+    background: var(--yellow);
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 18px;
+  }
+  .nav-actions { display: flex; gap: 6px; align-items: center; }
+  .nav-btn {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.15); }
+  .cart-btn { background: var(--yellow); border-color: var(--yellow); color: #333; }
+  .cart-count {
+    background: #e53935;
+    color: #fff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .nav-cats {
+    background: var(--primary-dark);
+    padding: 6px 20px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-cats::-webkit-scrollbar { display: none; }
+  .nav-cat {
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    padding: 5px 14px;
+    cursor: pointer;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .nav-cat:hover, .nav-cat.active { background: rgba(255,255,255,0.2); color: #fff; }
+
+  /* ===== HERO BANNER ===== */
+  .hero {
+    background: linear-gradient(120deg, #1a9e3f 0%, #2ec05e 50%, #1a9e3f 100%);
+    padding: 36px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content { max-width: 480px; z-index: 1; }
+  .hero-badge {
+    background: var(--yellow);
+    color: #333;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero p { color: rgba(255,255,255,0.88); font-size: 15px; margin-bottom: 18px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--yellow);
+    color: #333;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: transform 0.15s;
+  }
+  .btn-primary:hover { transform: scale(1.03); }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 11px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+  }
+  .hero-animals {
+    font-size: 80px;
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.2;
+    line-height: 1;
+  }
+
+  /* ===== OFFER STRIP ===== */
+  .offer-strip {
+    background: #fff;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .offer-strip::-webkit-scrollbar { display: none; }
+  .offer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-right: 1px solid var(--border);
+    font-size: 13px;
+    white-space: nowrap;
+    color: #444;
+  }
+  .offer-item:last-child { border-right: none; }
+  .offer-item .icon { font-size: 20px; }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+  .section { margin-bottom: 28px; }
+  .section-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .see-all {
+    font-size: 13px;
+    color: var(--primary);
+    cursor: pointer;
+    font-weight: 700;
+    background: none;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .sort-select {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-family: 'Nunito', sans-serif;
+    color: #333;
+    background: #fff;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* ===== CATEGORIES ===== */
+  .cats-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .cats-grid::-webkit-scrollbar { display: none; }
+  .cat-card { min-width: 90px; text-align: center; cursor: pointer; transition: transform 0.2s; }
+  .cat-card:hover { transform: translateY(-3px); }
+  .cat-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 6px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border: 2.5px solid transparent;
+    transition: border 0.2s;
+  }
+  .cat-card:hover .cat-icon { border-color: var(--primary); }
+  .cat-label { font-size: 12px; font-weight: 700; color: #444; white-space: nowrap; }
+
+  /* ===== PRODUCT CARDS ===== */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .product-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.13); transform: translateY(-2px); }
+  .prod-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #e53935;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    z-index: 1;
+  }
+  .prod-wish {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    z-index: 1;
+  }
+  .prod-img {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    background: #f9fdf9;
+    padding: 8px;
+  }
+  .prod-info { padding: 10px; }
+  .prod-name { font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prod-brand { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .prod-rating { display: flex; align-items: center; gap: 4px; font-size: 12px; margin-bottom: 6px; }
+  .rating-badge { background: var(--primary); color: #fff; padding: 2px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; }
+  .rating-count { color: var(--muted); }
+  .prod-price { display: flex; align-items: baseline; gap: 6px; }
+  .price-current { font-size: 16px; font-weight: 800; color: #222; }
+  .price-old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+  .price-off { font-size: 12px; color: var(--primary); font-weight: 700; }
+  .add-cart-btn {
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.2s;
+    margin-top: 8px;
+    border-radius: 3px;
+  }
+  .add-cart-btn:hover { background: var(--primary-dark); }
+  .add-cart-btn.added { background: #ff6b35; }
+
+  /* ===== BANNER ROW ===== */
+  .banner-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+  .mini-banner {
+    border-radius: 8px;
+    padding: 20px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 110px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .mini-banner h3 { font-family: 'Baloo 2', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+  .mini-banner p { font-size: 12px; opacity: 0.9; }
+  .mini-banner .emoji { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 48px; opacity: 0.3; }
+
+  /* ===== CART SIDEBAR ===== */
+  .cart-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+  }
+  .cart-overlay.open { display: block; }
+  .cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 360px;
+    height: 100%;
+    background: #fff;
+    z-index: 201;
+    transition: right 0.3s;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cart-header h2 { font-family: 'Baloo 2', sans-serif; font-size: 18px; font-weight: 700; }
+  .cart-close { background: transparent; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 14px; }
+  .cart-empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+  .cart-empty .empty-icon { font-size: 50px; margin-bottom: 10px; }
+  .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .cart-item-img {
+    font-size: 40px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f9fdf9;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .cart-item-price { font-size: 14px; font-weight: 800; color: var(--primary); }
+  .qty-control { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .qty-btn {
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .qty-num { font-size: 14px; font-weight: 700; min-width: 20px; text-align: center; }
+  .remove-btn { background: none; border: none; color: #e53935; cursor: pointer; font-size: 12px; font-weight: 700; margin-left: auto; align-self: flex-start; }
+  .cart-footer { padding: 14px 20px; border-top: 1px solid var(--border); background: #fff; }
+  .cart-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+  .checkout-btn {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.2s;
+  }
+  .checkout-btn:hover { background: #e85a28; }
+
+  .checkout-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 250;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .checkout-overlay.open { display: flex; }
+  .checkout-modal {
+    background: #fff;
+    padding: 28px;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+    position: relative;
+  }
+  .order-summary {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 14px;
+    color: #444;
+    font-size: 14px;
+  }
+  .order-summary strong { display: block; margin-bottom: 8px; }
+
+  /* ===== TOAST NOTIFICATION ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #333;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 300;
+    transition: transform 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #1a2e1a;
+    color: #ccc;
+    padding: 24px 20px;
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .footer-links a { color: #aaa; text-decoration: none; font-size: 13px; }
+  .footer-links a:hover { color: #fff; }
+  .footer-logo { font-family: 'Baloo 2', sans-serif; font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .footer-logo span { color: var(--yellow); }
+
+  /* ===== NO RESULTS ===== */
+  #noResults { display: none; text-align: center; padding: 40px; color: var(--muted); font-size: 16px; }
+
+  /* ===== AUTH MODAL ===== */
+  .auth-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 300;
+  }
+  .auth-overlay.open { display: flex; align-items: center; justify-content: center; }
+  .auth-modal {
+    background: #fff;
+    border-radius: 8px;
+    padding: 32px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    position: relative;
+  }
+  .auth-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+  }
+  .auth-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--text);
+  }
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+  }
+  .form-group input {
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Nunito', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26, 158, 63, 0.1);
+  }
+  .auth-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .auth-btn:hover { background: var(--primary-dark); }
+  .auth-toggle {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .auth-toggle button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    text-decoration: underline;
+  }
+  .auth-error {
+    background: #ffebee;
+    color: #c62828;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .auth-error.show { display: block; }
+  .user-badge {
+    background: var(--yellow);
+    color: #333;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .user-badge button {
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 22px; }
+    .hero-animals { display: none; }
+    .banner-row { grid-template-columns: 1fr; }
+    .nav-btn:not(.cart-btn) { display: none; }
+    .cart-sidebar { width: 100%; right: -100%; }
+  }
+</style>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== AUTH OVERLAY ===== -->
+<div class="auth-overlay" id="authOverlay" onclick="closeAuthIfClickedOutside(event)">
+  <div class="auth-modal" onclick="event.stopPropagation()">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+    
+    <!-- Login Form -->
+    <div id="loginForm" class="auth-form-container">
+      <h2 class="auth-title">Login</h2>
+      <div class="auth-error" id="loginError"></div>
+      <form class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="auth-btn">Login</button>
+      </form>
+      <div class="auth-toggle">
+        Don't have an account? <button onclick="switchToSignup()">Sign up here</button>
+      </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" class="auth-form-container" style="display:none">
+      <h2 class="auth-title">Create Account</h2>
+      <div class="auth-error" id="signupError"></div>
+      <form class="auth-form" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="auth-btn">Sign Up</button>
+      </form>
+      <div class="auth-toggle">
+        Already have an account? <button onclick="switchToLogin()">Login here</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CART OVERLAY ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>🛒 My Cart</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total Amount</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- ===== CHECKOUT OVERLAY ===== -->
+<div class="checkout-overlay" id="checkoutOverlay" onclick="closeCheckoutIfClickedOutside(event)">
+  <div class="checkout-modal" onclick="event.stopPropagation()">
+    <button class="auth-close" onclick="closeCheckout()">✕</button>
+    <h2 class="auth-title">Checkout</h2>
+    <div class="auth-error" id="checkoutError"></div>
+    <form class="auth-form" onsubmit="handleOrderSubmit(event)">
+      <div class="form-group">
+        <label>Shipping Address</label>
+        <input type="text" id="shippingAddress" placeholder="123 Zoo Street, Bangalore" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="shippingPhone" placeholder="+91 99999 99999" required>
+      </div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select id="paymentMethod" class="sort-select" required>
+          <option value="card">Credit / Debit Card</option>
+          <option value="upi">UPI</option>
+          <option value="cod">Cash on Delivery</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Order Notes</label>
+        <textarea id="orderNotes" rows="3" placeholder="e.g. Please deliver between 5-8pm"></textarea>
+      </div>
+      <div class="order-summary" id="checkoutSummary"></div>
+      <button type="submit" class="auth-btn">Place Order</button>
+    </form>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-top">
+    <a class="logo" href="#">Zoo<span>Cart</span> 🐾</a>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search for dog food, cat toys, aquarium..." oninput="filterProducts()">
+      <button onclick="filterProducts()">🔍</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="loginBtn" onclick="openAuth('login')">👤 Login</button>
+      <button class="nav-btn" id="signupBtn" onclick="openAuth('signup')">📝 Signup</button>
+      <div id="userSection" style="display:none">
+        <div class="user-badge">
+          <span id="userNameDisplay"></span>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+      <button class="nav-btn cart-btn" onclick="openCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-cats">
+    <div class="nav-cat active" onclick="filterCat('all', this)">All</div>
+    <div class="nav-cat" onclick="filterCat('dog', this)">🐶 Dogs</div>
+    <div class="nav-cat" onclick="filterCat('cat', this)">🐱 Cats</div>
+    <div class="nav-cat" onclick="filterCat('fish', this)">🐠 Fish</div>
+    <div class="nav-cat" onclick="filterCat('bird', this)">🦜 Birds</div>
+    <div class="nav-cat" onclick="filterCat('rabbit', this)">🐰 Rabbits</div>
+    <div class="nav-cat" onclick="filterCat('reptile', this)">🦎 Reptiles</div>
+    <div class="nav-cat" onclick="filterCat('grooming', this)">✂️ Grooming</div>
+  </div>
+</nav>
+
+<!-- ===== HERO BANNER ===== -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🎉 Welcome Offer — Extra 10% Off</div>
+    <h1>India's #1 <span>Pet & Zoo</span> Shopping Store</h1>
+    <p>Everything your furry, feathery & scaly friends need — delivered to your door!</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToProducts()">Shop Now 🛍️</button>
+      <button class="btn-outline" onclick="showToast('Explore all deals!')">View Deals</button>
+    </div>
+  </div>
+  <div class="hero-animals">🐾<br>🐶🐱<br>🐠🦜</div>
+</div>
+
+<!-- ===== OFFER STRIP ===== -->
+<div class="offer-strip">
+  <div class="offer-item"><span class="icon">🚚</span> Free Delivery above ₹499</div>
+  <div class="offer-item"><span class="icon">↩️</span> 7-Day Easy Returns</div>
+  <div class="offer-item"><span class="icon">✅</span> 100% Genuine Products</div>
+  <div class="offer-item"><span class="icon">🔒</span> Secure Payments</div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main">
+
+  <!-- Categories -->
+  <div class="section">
+    <div class="section-title">
+      Shop by Pet
+      <button class="see-all" onclick="filterCat('all', document.querySelector('.nav-cat'))">See All</button>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card" onclick="filterCatCard('dog')">
+        <div class="cat-icon" style="background:#fff8e1">🐶</div>
+        <div class="cat-label">Dogs</div>
+      </div>
+      <div class="cat-card" onclick="filterCatCard('cat')">
+        <div class="cat-icon" style="background:#fce4ec">🐱</div>
+        <div class="cat-label">Cats</div>
+      </div>
+      <div class="cat-card" onclick="filterCatCard('fish')">
+        <div class="cat-icon" style="background:#e3f2fd">🐠</div>
+        <div class="cat-label">Fish</div>
+      </div>
+      <div class="cat-card" onclick="filterCatCard('bird')">
+        <div class="cat-icon" style="background:#f3e5f5">🦜</div>
+        <div class="cat-label">Birds</div>
+      </div>
+      <div class="cat-card" onclick="filterCatCard('rabbit')">
+        <div class="cat-icon" style="background:#e8f5e9">🐰</div>
+        <div class="cat-label">Rabbits</div>
+      </div>
+      <div class="cat-card" onclick="filterCatCard('reptile')">
+        <div class="cat-icon" style="background:#e0f7fa">🦎</div>
+        <div class="cat-label">Reptiles</div>
+      </div>
+      <div class="cat-card" onclick="filterCatCard('grooming')">
+        <div class="cat-icon" style="background:#fff3e0">✂️</div>
+        <div class="cat-label">Grooming</div>
+      </div>
+      <div class="cat-card" onclick="filterCatCard('all')">
+        <div class="cat-icon" style="background:#f1f8e9">🛍️</div>
+        <div class="cat-label">All Pets</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner Row -->
+  <div class="banner-row">
+    <div class="mini-banner" style="background: linear-gradient(135deg, #1a9e3f, #2ec05e)" onclick="filterCatCard('dog')">
+      <span class="emoji">🐶</span>
+      <h3>Dog Essentials</h3>
+      <p>Food, toys & accessories</p>
+    </div>
+    <div class="mini-banner" style="background: linear-gradient(135deg, #e65100, #ff6b35)" onclick="filterCatCard('cat')">
+      <span class="emoji">🐱</span>
+      <h3>Cat Favourites</h3>
+      <p>Treats, beds & scratch posts</p>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <div class="section" id="productsSection">
+    <div class="section-title" id="productsTitle">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <span>🔥 Best Sellers</span>
+        <span id="productCount" style="font-size:13px; color: var(--muted);">Showing 0 products</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <select id="sortSelect" class="sort-select" onchange="changeSort(this.value)">
+          <option value="best">Best Sellers</option>
+          <option value="price_low">Price: Low to High</option>
+          <option value="price_high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+        <button class="see-all" onclick="filterCat('all', document.querySelector('.nav-cat'))">See All</button>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div id="noResults">😔 No products found. Try a different search!</div>
+  </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <div class="footer-logo">Zoo<span>Cart</span> 🐾</div>
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Careers</a>
+    <a href="#">Help Center</a>
+  </div>
+  <p>© 2024 ZooCart Pvt. Ltd. — Made with ❤️ for Pet Lovers in India</p>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+
+  // ===== PRODUCT DATA =====
+  let  products = [
+    { id:1,  name:"Premium Dog Food",        brand:"Pedigree",    price:649,  old:999,  emoji:"🦴", cat:"dog",      rating:4.5, rcount:2841, badge:"30% OFF", wish:false },
+    { id:2,  name:"Dog Chew Toy Set",         brand:"PetStar",     price:299,  old:499,  emoji:"🎾", cat:"dog",      rating:4.3, rcount:1234, badge:"40% OFF", wish:false },
+    { id:3,  name:"Dog Shampoo",              brand:"FurFresh",    price:349,  old:499,  emoji:"🛁", cat:"grooming", rating:4.6, rcount:876,  badge:"30% OFF", wish:false },
+    { id:4,  name:"Cat Wet Food Pack",        brand:"Whiskas",     price:199,  old:299,  emoji:"🍱", cat:"cat",      rating:4.4, rcount:3102, badge:"33% OFF", wish:false },
+    { id:5,  name:"Cat Scratch Post",         brand:"KittyHome",   price:799,  old:1299, emoji:"🪵", cat:"cat",      rating:4.2, rcount:654,  badge:"38% OFF", wish:false },
+    { id:6,  name:"Aquarium LED Light",       brand:"AquaGlow",    price:449,  old:699,  emoji:"💡", cat:"fish",     rating:4.7, rcount:445,  badge:"35% OFF", wish:false },
+    { id:7,  name:"Fish Food Flakes",         brand:"TetraFin",    price:149,  old:199,  emoji:"🐠", cat:"fish",     rating:4.5, rcount:1890, badge:"25% OFF", wish:false },
+    { id:8,  name:"Parrot Cage (Large)",      brand:"BirdHome",    price:2199, old:3499, emoji:"🏠", cat:"bird",     rating:4.3, rcount:312,  badge:"37% OFF", wish:false },
+    { id:9,  name:"Bird Seed Mix",            brand:"FeatherFeast", price:249, old:399,  emoji:"🌾", cat:"bird",     rating:4.6, rcount:987,  badge:"37% OFF", wish:false },
+    { id:10, name:"Rabbit Pellet Food",       brand:"BunnyBite",   price:199,  old:299,  emoji:"🥕", cat:"rabbit",   rating:4.4, rcount:521,  badge:"33% OFF", wish:false },
+    { id:11, name:"Reptile Heat Lamp",        brand:"ReptoCare",   price:699,  old:999,  emoji:"🔆", cat:"reptile",  rating:4.1, rcount:234,  badge:"30% OFF", wish:false },
+    { id:12, name:"Pet Hair Trimmer",         brand:"GroomPro",    price:1299, old:1999, emoji:"✂️", cat:"grooming", rating:4.5, rcount:1456, badge:"35% OFF", wish:false },
+    { id:13, name:"Dog Collar & Leash",       brand:"WalkEasy",    price:399,  old:599,  emoji:"🦮", cat:"dog",      rating:4.4, rcount:2233, badge:"33% OFF", wish:false },
+    { id:14, name:"Cat Bed (Soft)",           brand:"NapNest",     price:599,  old:999,  emoji:"🛏️", cat:"cat",      rating:4.7, rcount:788,  badge:"40% OFF", wish:false },
+    { id:15, name:"Turtle Tank Kit",          brand:"AquaHome",    price:1499, old:2299, emoji:"🐢", cat:"reptile",  rating:4.2, rcount:178,  badge:"35% OFF", wish:false },
+    { id:16, name:"Dog Dental Treats",        brand:"SmileSnack",  price:249,  old:349,  emoji:"🦷", cat:"dog",      rating:4.3, rcount:1678, badge:"28% OFF", wish:false },
+    { id:17, name:"Cat Dry Food (3kg)",       brand:"Royal Canin", price:1299, old:1799, emoji:"🐾", cat:"cat",      rating:4.8, rcount:4210, badge:"27% OFF", wish:false },
+    { id:18, name:"Rabbit Hutch Cage",        brand:"BunnyHome",   price:2499, old:3999, emoji:"🏡", cat:"rabbit",   rating:4.3, rcount:310,  badge:"37% OFF", wish:false },
+    { id:19, name:"Aquarium Fish Tank 30L",   brand:"AquaWorld",   price:1899, old:2799, emoji:"🐡", cat:"fish",     rating:4.6, rcount:560,  badge:"32% OFF", wish:false },
+    { id:20, name:"Bird Vitamin Drops",       brand:"AvianPlus",   price:299,  old:449,  emoji:"💧", cat:"bird",     rating:4.4, rcount:423,  badge:"33% OFF", wish:false },
+  ];
+
+  // ===== CART DATA =====
+  let cart = [];
+  let wishlist = [];
+  let currentFilter = 'all';
+  let currentSort = 'best';
+
+  // ===== RENDER PRODUCTS =====
+  function renderProducts(list) {
+    const grid = document.getElementById('productsGrid');
+    const noRes = document.getElementById('noResults');
+
+    updateProductCount(list.length);
+    if (!list.length) {
+      grid.innerHTML = '';
+      noRes.style.display = 'block';
+      return;
+    }
+
+    noRes.style.display = 'none';
+    grid.innerHTML = list.map(p => `
+      <div class="product-card">
+        ${p.badge ? `<div class="prod-badge">${p.badge}</div>` : ''}
+        <button class="prod-wish" id="wish-${p.id}" onclick="toggleWish(${p.id})">${p.wish ? '❤️' : '🤍'}</button>
+        <div class="prod-img">${p.emoji}</div>
+        <div class="prod-info">
+          <div class="prod-brand">${p.brand}</div>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-rating">
+            <span class="rating-badge">⭐ ${p.rating}</span>
+            <span class="rating-count">(${p.rcount.toLocaleString()})</span>
+          </div>
+          <div class="prod-price">
+            <span class="price-current">₹${p.price}</span>
+            <span class="price-old">₹${p.old}</span>
+            <span class="price-off">${Math.round((1 - p.price / p.old) * 100)}% off</span>
+          </div>
+          <button class="add-cart-btn" id="btn-${p.id}" onclick="addToCart(${p.id})">+ Add to Cart</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ===== FILTER PRODUCTS =====
+  function filterProducts() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    let list = products.filter(p =>
+      (currentFilter === 'all' || p.cat === currentFilter) &&
+      (p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.cat.includes(q))
+    );
+    list = sortProducts(list);
+    renderProducts(list);
+  }
+
+  function sortProducts(list) {
+    return list.slice().sort((a, b) => {
+      if (currentSort === 'price_low') return a.price - b.price;
+      if (currentSort === 'price_high') return b.price - a.price;
+      if (currentSort === 'rating') return b.rating - a.rating;
+      return b.rcount - a.rcount;
+    });
+  }
+
+  function changeSort(sort) {
+    currentSort = sort;
+    filterProducts();
+  }
+
+  function updateProductCount(count) {
+    const label = document.getElementById('productCount');
+    if (label) label.textContent = `Showing ${count} product${count === 1 ? '' : 's'}`;
+  }
+
+  // ===== FILTER BY CATEGORY (navbar) =====
+  function filterCat(cat, el) {
+    currentFilter = cat;
+    document.querySelectorAll('.nav-cat').forEach(e => e.classList.remove('active'));
+    if (el) el.classList.add('active');
+    document.getElementById('searchInput').value = '';
+    filterProducts();
+  }
+
+  // ===== FILTER BY CATEGORY (category cards) =====
+  function filterCatCard(cat) {
+    currentFilter = cat;
+    document.querySelectorAll('.nav-cat').forEach(e => e.classList.remove('active'));
+    document.getElementById('searchInput').value = '';
+    filterProducts();
+    scrollToProducts();
+  }
+
+  // ===== TOGGLE WISHLIST =====
+  function toggleWish(id) {
+    const p = products.find(x => x.id === id);
+    p.wish = !p.wish;
+    if (p.wish) {
+      wishlist = Array.from(new Set([...wishlist, id]));
+    } else {
+      wishlist = wishlist.filter(item => item !== id);
+    }
+    saveWishlist();
+    const btn = document.getElementById('wish-' + id);
+    if (btn) btn.textContent = p.wish ? '❤️' : '🤍';
+    showToast(p.wish ? '❤️ Added to Wishlist!' : 'Removed from Wishlist');
+  }
+
+  // ===== ADD TO CART =====
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(c => c.id === id);
+
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ ...product, qty: 1 });
+    }
+
+    updateCartCount();
+    saveCart();
+
+    // Button feedback
+    const btn = document.getElementById('btn-' + id);
+    if (btn) {
+      btn.textContent = '✓ Added!';
+      btn.classList.add('added');
+      setTimeout(() => {
+        btn.textContent = '+ Add to Cart';
+        btn.classList.remove('added');
+      }, 1500);
+    }
+
+    showToast(`${product.emoji} ${product.name} added to cart!`);
+  }
+
+  // ===== UPDATE CART COUNT BADGE =====
+  function saveCart() {
+    localStorage.setItem('zooCartCart', JSON.stringify(cart));
+  }
+
+  function saveWishlist() {
+    localStorage.setItem('zooCartWishlist', JSON.stringify(wishlist));
+  }
+
+  function syncWishlistToProducts() {
+    products.forEach(p => {
+      p.wish = wishlist.includes(p.id);
+    });
+  }
+
+  function loadSavedData() {
+    const savedCart = localStorage.getItem('zooCartCart');
+    const savedWishlist = localStorage.getItem('zooCartWishlist');
+    if (savedCart) cart = JSON.parse(savedCart);
+    if (savedWishlist) wishlist = JSON.parse(savedWishlist);
+    syncWishlistToProducts();
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    const total = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cartCount').textContent = total;
+    saveCart();
+  }
+
+  // ===== OPEN CART =====
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartSidebar').classList.add('open');
+    renderCart();
+  }
+
+  // ===== CLOSE CART =====
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartSidebar').classList.remove('open');
+  }
+
+  // ===== RENDER CART ITEMS =====
+  function renderCart() {
+    const itemsEl = document.getElementById('cartItems');
+    const footerEl = document.getElementById('cartFooter');
+
+    if (!cart.length) {
+      itemsEl.innerHTML = `
+        <div class="cart-empty">
+          <div class="empty-icon">🛒</div>
+          <p><strong>Your cart is empty!</strong><br>Add some products to get started.</p>
+        </div>`;
+      footerEl.style.display = 'none';
+      return;
+    }
+
+    footerEl.style.display = 'block';
+    itemsEl.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-img">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₹${item.price}</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            <button class="remove-btn" onclick="removeItem(${item.id})">✕ Remove</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString();
+  }
+
+  // ===== CHANGE QUANTITY =====
+  function changeQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+    updateCartCount();
+    renderCart();
+  }
+
+  // ===== REMOVE ITEM FROM CART =====
+  function removeItem(id) {
+    cart = cart.filter(c => c.id !== id);
+    updateCartCount();
+    renderCart();
+    showToast('Item removed from cart');
+  }
+
+  // ===== CHECKOUT =====
+  function openCheckout() {
+    if (!cart.length) {
+      showToast('Add some products to your cart first');
+      return;
+    }
+    const token = localStorage.getItem('token');
+    if (!token) {
+      showToast('Login first to complete checkout');
+      openAuth('login');
+      return;
+    }
+    updateCheckoutSummary();
+    document.getElementById('checkoutOverlay').classList.add('open');
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkoutOverlay').classList.remove('open');
+    document.getElementById('checkoutError').classList.remove('show');
+  }
+
+  function closeCheckoutIfClickedOutside(e) {
+    if (e.target.id === 'checkoutOverlay') closeCheckout();
+  }
+
+  function updateCheckoutSummary() {
+    const summary = document.getElementById('checkoutSummary');
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const itemsText = cart.map(item => `${item.qty} x ${item.name}`).join(', ');
+    summary.innerHTML = `
+      <strong>Order Summary</strong>
+      <div>${itemsText}</div>
+      <div style="margin-top:10px;font-weight:700;">Total Payable: ₹${total.toLocaleString()}</div>
+    `;
+  }
+
+  async function handleOrderSubmit(e) {
+    e.preventDefault();
+    const token = localStorage.getItem('token');
+    if (!token) {
+      showToast('Login first to complete checkout');
+      openAuth('login');
+      return;
+    }
+
+    const address = document.getElementById('shippingAddress').value.trim();
+    const phone = document.getElementById('shippingPhone').value.trim();
+    const paymentMethod = document.getElementById('paymentMethod').value;
+    const notes = document.getElementById('orderNotes').value.trim();
+    const errorEl = document.getElementById('checkoutError');
+
+    if (!address || !phone) {
+      errorEl.textContent = 'Please provide shipping address and phone number.';
+      errorEl.classList.add('show');
+      return;
+    }
+
+    const orderData = {
+      items: cart.map(item => ({ id: item.id, name: item.name, price: item.price, qty: item.qty })),
+      total: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+      shipping: { address, phone },
+      paymentMethod,
+      notes
+    };
+
+    if (paymentMethod === 'cod') {
+      await placeOrderDirect(orderData, token, errorEl);
+      return;
+    }
+
+    await initiateRazorpayPayment(orderData, token, paymentMethod, errorEl);
+  }
+
+  async function placeOrderDirect(orderData, token, errorEl) {
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(orderData)
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        errorEl.textContent = data.message || 'Unable to place order';
+        errorEl.classList.add('show');
+        return;
+      }
+
+      showToast('✅ Order placed successfully!');
+      cart = [];
+      saveCart();
+      updateCartCount();
+      renderCart();
+      closeCheckout();
+      closeCart();
+    } catch (error) {
+      errorEl.textContent = 'Unable to reach server. Please try again later.';
+      errorEl.classList.add('show');
+    }
+  }
+
+  async function initiateRazorpayPayment(orderData, token, paymentMethod, errorEl) {
+    try {
+      const createResponse = await fetch('/api/payments/create-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          amount: orderData.total * 100,
+          currency: 'INR',
+          receipt: `order_rcptid_${Date.now()}`
+        })
+      });
+
+      const createData = await createResponse.json();
+      if (!createResponse.ok) {
+        errorEl.textContent = createData.message || 'Unable to create payment order';
+        errorEl.classList.add('show');
+        return;
+      }
+
+      const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+      const checkoutOptions = {
+        key: createData.key_id || createData.key,
+        amount: createData.amount,
+        currency: createData.currency,
+        order_id: createData.id,
+        name: 'ZooCart',
+        description: 'Complete your payment using UPI',
+        prefill: {
+          name: currentUser.name || '',
+          email: currentUser.email || '',
+          contact: orderData.shipping.phone
+        },
+        notes: {
+          shippingAddress: orderData.shipping.address,
+          orderNotes: orderData.notes
+        },
+        theme: {
+          color: '#3D7BE2'
+        },
+        handler: async function (paymentResponse) {
+          await verifyRazorpayPayment(paymentResponse, orderData, token, errorEl);
+        },
+        modal: {
+          ondismiss: function () {
+            errorEl.textContent = 'Payment closed before completion. Please try again.';
+            errorEl.classList.add('show');
+          }
+        }
+      };
+
+      if (paymentMethod === 'upi') {
+        checkoutOptions.method = { upi: true };
+      }
+
+      const rzp = new Razorpay(checkoutOptions);
+      rzp.open();
+      rzp.on('payment.failed', function (response) {
+        errorEl.textContent = response.error.description || 'Payment failed. Please try again.';
+        errorEl.classList.add('show');
+      });
+    } catch (error) {
+      errorEl.textContent = 'Unable to start payment. Please try again later.';
+      errorEl.classList.add('show');
+    }
+  }
+
+  async function verifyRazorpayPayment(paymentResponse, orderData, token, errorEl) {
+    try {
+      const verifyResponse = await fetch('/api/payments/verify-payment', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          razorpayOrderId: paymentResponse.razorpay_order_id,
+          razorpayPaymentId: paymentResponse.razorpay_payment_id,
+          razorpaySignature: paymentResponse.razorpay_signature,
+          items: orderData.items,
+          total: orderData.total,
+          shipping: orderData.shipping,
+          paymentMethod: orderData.paymentMethod,
+          notes: orderData.notes
+        })
+      });
+
+      const verifyData = await verifyResponse.json();
+      if (!verifyResponse.ok) {
+        errorEl.textContent = verifyData.message || 'Payment verification failed.';
+        errorEl.classList.add('show');
+        return;
+      }
+
+      showToast('✅ Payment successful and order placed!');
+      cart = [];
+      saveCart();
+      updateCartCount();
+      renderCart();
+      closeCheckout();
+      closeCart();
+    } catch (error) {
+      errorEl.textContent = 'Unable to verify payment. Please contact support.';
+      errorEl.classList.add('show');
+    }
+  }
+
+  // ===== SHOW TOAST NOTIFICATION =====
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // ===== SCROLL TO PRODUCTS =====
+  function scrollToProducts() {
+    document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ===== INITIALISE — Show all products on page load =====
+  loadSavedData();
+  renderProducts(products);
+  checkAuthStatus();
+
+  // ===== AUTH FUNCTIONS =====
+  function openAuth(mode) {
+    document.getElementById('authOverlay').classList.add('open');
+    if (mode === 'login') switchToLogin();
+    else switchToSignup();
+  }
+
+  function closeAuth() {
+    document.getElementById('authOverlay').classList.remove('open');
+    document.getElementById('loginError').classList.remove('show');
+    document.getElementById('signupError').classList.remove('show');
+  }
+
+  function closeAuthIfClickedOutside(e) {
+    if (e.target.id === 'authOverlay') closeAuth();
+  }
+
+  function switchToLogin() {
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('signupForm').style.display = 'none';
+  }
+
+  function switchToSignup() {
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('signupForm').style.display = 'block';
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const errorEl = document.getElementById('loginError');
+
+    try {
+      const response = await fetch('http://localhost:5000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        errorEl.textContent = data.message || 'Login failed';
+        errorEl.classList.add('show');
+        return;
+      }
+
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
+      showToast('✅ Login successful!');
+      closeAuth();
+      checkAuthStatus();
+    } catch (error) {
+      errorEl.textContent = 'Connection error. Make sure backend is running.';
+      errorEl.classList.add('show');
+    }
+  }
+
+  async function handleSignup(e) {
+    e.preventDefault();
+    const name = document.getElementById('signupName').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+    const errorEl = document.getElementById('signupError');
+
+    try {
+      const response = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        errorEl.textContent = data.message || 'Signup failed';
+        errorEl.classList.add('show');
+        return;
+      }
+
+      showToast('✅ Account created! Please login.');
+      switchToLogin();
+      document.getElementById('loginEmail').value = email;
+      document.getElementById('signupError').classList.remove('show');
+    } catch (error) {
+      errorEl.textContent = 'Connection error. Make sure backend is running.';
+      errorEl.classList.add('show');
+    }
+  }
+
+  function checkAuthStatus() {
+    const token = localStorage.getItem('token');
+    const user = localStorage.getItem('user');
+
+    const loginBtn = document.getElementById('loginBtn');
+    const signupBtn = document.getElementById('signupBtn');
+    const userSection = document.getElementById('userSection');
+
+    if (token && user) {
+      const userData = JSON.parse(user);
+      document.getElementById('userNameDisplay').textContent = `👤 ${userData.name}`;
+      loginBtn.style.display = 'none';
+      signupBtn.style.display = 'none';
+      userSection.style.display = 'block';
+    } else {
+      loginBtn.style.display = 'flex';
+      signupBtn.style.display = 'flex';
+      userSection.style.display = 'none';
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    cart = [];
+    updateCartCount();
+    showToast('👋 Logged out');
+    checkAuthStatus();
+  }
+
+  async function loadBackendProducts() {
+    try {
+      const response = await fetch("http://localhost:5000/api/products")
+      const data = await response.json();
+
+      products = data.map(p => ({
+        id: p.id,
+        name: p.name,
+        brand: p.brand,
+        price: p.price,
+        old: p.oldPrice,
+        emoji: p.emoji,
+        cat: p.category.toLowerCase().replace(/s$/, ''),
+        rating: p.rating,
+        rcount: 1000,
+        badge: Math.round((1 - p.price / p.oldPrice) * 100) + '% OFF',
+        wish: false
+      }));
+
+      syncWishlistToProducts();
+
+      if (data.length > 0) {
+        renderProducts(products);
+      }
+    } catch (error) {
+      console.log('Backend not connected, using local products');
+    }
+  }
+
+  loadBackendProducts();
+</script>
+</body>
+</html>
